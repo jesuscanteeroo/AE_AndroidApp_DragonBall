@@ -121,19 +121,20 @@ class MainActivity : AppCompatActivity() {
     }
     private fun initEventAlarm() {
         mainBinding.btnAlarm.setOnClickListener {
-            try {
-                val timerIntent = Intent(AlarmClock.ACTION_SET_TIMER).apply {
-                    putExtra(AlarmClock.EXTRA_LENGTH, 120)
-                    putExtra(AlarmClock.EXTRA_MESSAGE, "Alarma SOSPhone")
-                    putExtra(AlarmClock.EXTRA_SKIP_UI, false)
-                }
+            val timerIntent = Intent(AlarmClock.ACTION_SET_TIMER).apply {
+                putExtra(AlarmClock.EXTRA_LENGTH, 120)
+                putExtra(AlarmClock.EXTRA_MESSAGE, "Alarma SOSPhone")
+                putExtra(AlarmClock.EXTRA_SKIP_UI, false)
+            }
 
+            val reloj = timerIntent.resolveActivity(packageManager)
+
+            if (reloj != null) {
                 startActivity(timerIntent)
-
-            } catch (e: Exception) {
+            } else {
                 Toast.makeText(
                     this,
-                    "No se encuentra una aplicación de reloj compatible",
+                    "El dispositivo no tiene una aplicación compatible con temporizadores",
                     Toast.LENGTH_LONG
                 ).show()
             }
