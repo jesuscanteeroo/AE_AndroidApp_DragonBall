@@ -50,7 +50,6 @@ class MainActivity : AppCompatActivity() {
         initEventWeb()
         initEventEmail()
         initEventLocation()
-        initEventAlarm()
     }
 
     override fun onResume() {
@@ -95,7 +94,7 @@ class MainActivity : AppCompatActivity() {
         mainBinding.btnWeb.setOnClickListener {
             val webIntent = Intent(
                 Intent.ACTION_VIEW,
-                Uri.parse("https://toystory.disney.com/")
+                Uri.parse("https://es.dragon-ball-official.com/")
             )
             startActivity(webIntent)
         }
@@ -117,27 +116,6 @@ class MainActivity : AppCompatActivity() {
                 Uri.parse("geo:0,0?q=Patrocinio+De+Biedma")
             )
             startActivity(locationIntent)
-        }
-    }
-    private fun initEventAlarm() {
-        mainBinding.btnAlarm.setOnClickListener {
-            val timerIntent = Intent(AlarmClock.ACTION_SET_TIMER).apply {
-                putExtra(AlarmClock.EXTRA_LENGTH, 120)
-                putExtra(AlarmClock.EXTRA_MESSAGE, "Alarma SOSPhone")
-                putExtra(AlarmClock.EXTRA_SKIP_UI, false)
-            }
-
-            val reloj = timerIntent.resolveActivity(packageManager)
-
-            if (reloj != null) {
-                startActivity(timerIntent)
-            } else {
-                Toast.makeText(
-                    this,
-                    "El dispositivo no tiene una aplicación compatible con temporizadores",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
         }
     }
 

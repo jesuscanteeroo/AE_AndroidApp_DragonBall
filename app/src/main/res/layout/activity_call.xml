@@ -4,14 +4,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#EAF3FC">
+    android:background="#FFFFFF">
 
     <TextView
         android:id="@+id/txtCallTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="LLAMADA DE EMERGENCIA"
-        android:textColor="#17365D"
+        android:textColor="#171717"
         android:textSize="26sp"
         android:textStyle="bold"
         android:gravity="center"
@@ -25,7 +25,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Número de emergencia"
-        android:textColor="#17365D"
+        android:textColor="#171717"
         android:textSize="32sp"
         android:textStyle="bold"
         android:gravity="center"
@@ -38,7 +38,7 @@
         android:id="@+id/btnMakeCall"
         android:layout_width="100dp"
         android:layout_height="100dp"
-        android:src="@drawable/png_llamar"
+        android:src="@android:drawable/ic_menu_call"
         android:contentDescription="Iniciar llamada"
         android:backgroundTint="#FFFFFF"
         android:scaleType="fitCenter"
