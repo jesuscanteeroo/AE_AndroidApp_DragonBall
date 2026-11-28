@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -22,6 +23,10 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var mainBinding: ActivityPpalBinding
     private var phoneSOS: String? = null
+    private var fechaConfig: String = ""
+    private var modoContacto: String = "Llamada"
+    private var confirmarAccion: Boolean = true
+
     private lateinit var requestPermissionLauncher: ActivityResultLauncher<String>
     private var permisionPhone = false
 
@@ -58,8 +63,26 @@ class MainActivity : AppCompatActivity() {
 
         permisionPhone = isPermissionCall()
 
+        val nameSharedFich = getString(R.string.name_preferen_shared_fich)
+        val nameSharedPhone = getString(R.string.name_shared_phone)
+        val sharedFich = getSharedPreferences(nameSharedFich, Context.MODE_PRIVATE)
+
         val stringPhone = getString(R.string.string_phone)
         phoneSOS = intent.getStringExtra(stringPhone)
+            ?: sharedFich.getString(nameSharedPhone, null)
+
+        fechaConfig = intent.getStringExtra("extra_fecha_conf")
+            ?: sharedFich.getString("fecha_conf", "")
+                    ?: ""
+
+        modoContacto = intent.getStringExtra("extra_modo_contacto")
+            ?: sharedFich.getString("modo_contacto", "Llamada")
+                    ?: "Llamada"
+
+        confirmarAccion = intent.getBooleanExtra(
+            "extra_confirmar_accion",
+            sharedFich.getBoolean("confirmar_accion", true)
+        )
 
         mainBinding.txtPhone.text =
             getString(R.string.numero_introducido, phoneSOS)
@@ -69,14 +92,10 @@ class MainActivity : AppCompatActivity() {
         registerLauncher()
 
         mainBinding.ivChangePhone.setOnClickListener {
-            val nameSharedFich =
-                getString(R.string.name_preferen_shared_fich)
-            val nameSharedPhone =
-                getString(R.string.name_shared_phone)
+            val nameSharedFich = getString(R.string.name_preferen_shared_fich)
+            val nameSharedPhone = getString(R.string.name_shared_phone)
 
-            val sharedFich =
-                getSharedPreferences(nameSharedFich, Context.MODE_PRIVATE)
-
+            val sharedFich = getSharedPreferences(nameSharedFich, Context.MODE_PRIVATE)
             sharedFich.edit().remove(nameSharedPhone).apply()
 
             val intent = Intent(this, ConfActivity::class.java).apply {
@@ -139,8 +158,45 @@ class MainActivity : AppCompatActivity() {
 
     private fun initEventCall() {
         mainBinding.button.setOnClickListener {
+            val number = phoneSOS
+            if (number.isNullOrBlank()) {
+                Toast.makeText(
+                    this,
+                    "No hay un número configurado",
+                    Toast.LENGTH_LONG
+                ).show()
+                return@setOnClickListener
+            }
+
+            if (confirmarAccion) {
+                val detalleFecha = if (fechaConfig.isNotBlank()) " ($fechaConfig)" else ""
+                AlertDialog.Builder(this)
+                    .setTitle("Confirmar $modoContacto")
+                    .setMessage("¿Deseas realizar la acción por $modoContacto al $number$detalleFecha?")
+                    .setPositiveButton("Aceptar") { _, _ ->
+                        ejecutarAccionContacto(number)
+                    }
+                    .setNegativeButton("Cancelar", null)
+                    .show()
+            } else {
+                ejecutarAccionContacto(number)
+            }
+        }
+    }
+
+    private fun ejecutarAccionContacto(number: String) {
+        if (modoContacto == "SMS") {
+            val smsIntent = Intent(Intent.ACTION_SENDTO).apply {
+                data = Uri.parse("smsto:$number")
+                putExtra(
+                    "sms_body",
+                    if (fechaConfig.isNotBlank()) "Aviso SOS ($fechaConfig)" else "Aviso SOS"
+                )
+            }
+            startActivity(smsIntent)
+        } else {
             val intent = Intent(this, CallActivity::class.java).apply {
-                putExtra(getString(R.string.string_phone), phoneSOS)
+                putExtra(getString(R.string.string_phone), number)
             }
             startActivity(intent)
         }
