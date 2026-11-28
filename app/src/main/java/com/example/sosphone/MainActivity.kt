@@ -7,16 +7,15 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.provider.AlarmClock
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.contract.ActivityResultContracts
 import com.example.sosphone.databinding.ActivityPpalBinding
 
 class MainActivity : AppCompatActivity() {
@@ -50,6 +49,8 @@ class MainActivity : AppCompatActivity() {
         initEventWeb()
         initEventEmail()
         initEventLocation()
+        initEventFrases()
+        initEventVideos()
     }
 
     override fun onResume() {
@@ -141,6 +142,20 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, CallActivity::class.java).apply {
                 putExtra(getString(R.string.string_phone), phoneSOS)
             }
+            startActivity(intent)
+        }
+    }
+
+    private fun initEventFrases() {
+        mainBinding.btnFrases.setOnClickListener {
+            val intent = Intent(this, FrasesActivity::class.java)
+            startActivity(intent)
+        }
+    }
+
+    private fun initEventVideos() {
+        mainBinding.btnVideos.setOnClickListener {
+            val intent = Intent(this, VideosActivity::class.java)
             startActivity(intent)
         }
     }
