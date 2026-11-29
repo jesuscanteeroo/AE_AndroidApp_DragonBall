@@ -159,9 +159,9 @@ class VideosActivity : AppCompatActivity() {
 
     private fun seleccionarJuegoYVideo(suma: Int): Pair<String, Int> {
         return when (suma) {
-            in 3..7 -> "Dragon Ball Xenoverse 2" to R.raw.dragon_ball_xenoverse
-            in 8..12 -> "Gekishin Squadra" to R.raw.dragon_ball_gekishin
-            else -> "Sparking! ZERO" to R.raw.dragon_ball_sparking_ok
+            in 3..7 -> "Dragon Ball Sparking Zero" to R.raw.dragon_ball_sparking
+            in 8..12 -> "Dragon Ball Android Saga" to R.raw.dragon_ball_android_saga
+            else -> "Dragon Ball Sparking Character" to R.raw.dragon_ball_character
         }
     }
 

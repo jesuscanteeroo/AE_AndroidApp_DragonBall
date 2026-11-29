@@ -172,7 +172,7 @@ class MainActivity : AppCompatActivity() {
                 val detalleFecha = if (fechaConfig.isNotBlank()) " ($fechaConfig)" else ""
                 AlertDialog.Builder(this)
                     .setTitle("Confirmar $modoContacto")
-                    .setMessage("¿Deseas realizar la acción por $modoContacto al $number$detalleFecha?")
+                    .setMessage("Deseas realizar el proceso de $modoContacto al $number$detalleFecha?")
                     .setPositiveButton("Aceptar") { _, _ ->
                         ejecutarAccionContacto(number)
                     }
